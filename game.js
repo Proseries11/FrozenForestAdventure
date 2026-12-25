@@ -127,9 +127,11 @@ function startIce() {
 function drawIce(elapsed) {
   clearIce()
   const t = elapsed/1000
-  const unit = Math.min(innerWidth,innerHeight)/600
+  const width = magic.clientWidth, height = magic.clientHeight
+  if (!width || !height) return
+  const unit = Math.min(width,height)/600
   frost.save()
-  frost.scale(magic.width/innerWidth,magic.height/innerHeight)
+  frost.scale(magic.width/width,magic.height/height)
   frost.shadowColor = '#26c5ff'
   frost.shadowBlur = 10
   const [x,y] = origin
@@ -332,6 +334,8 @@ function frame() {
   requestAnimationFrame(frame)
 }
 function play() {
+  if (!turn.hidden) return
+  requestLandscape()
   if (state === 'ready' || state === 'over' || state === 'complete') {
     if (state === 'complete' && level < 5) {
       level++
@@ -404,11 +408,68 @@ function pause() {
 }
 get('play').onclick = play
 get('pause').onclick = pause
+const appleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+const stage = document.querySelector('main')
+const turn = get('turn')
+const viewport = window.visualViewport
+
+function updateViewport() {
+  if (!appleMobile) return
+  const width = Math.round(viewport?.width || innerWidth)
+  const height = Math.round(viewport?.height || innerHeight)
+  if (!width || !height) return
+  stage.style.width = width + 'px'
+  stage.style.height = height + 'px'
+  stage.style.left = (viewport?.offsetLeft || 0) + 'px'
+  stage.style.top = (viewport?.offsetTop || 0) + 'px'
+  const portrait = height > width
+  if (portrait) pause()
+  turn.hidden = !portrait
+  stage.inert = portrait
+  if (state === 'feedback' && get('elsa').classList.contains('magic')) {
+    fit(magic)
+    updateIceOrigin()
+    destination = [width*.27,height*.61]
+  }
+}
+
+function requestLandscape() {
+  if (appleMobile && (navigator.standalone || matchMedia('(display-mode: standalone)').matches)) {
+    screen.orientation?.lock?.('landscape').catch(() => {})
+  }
+}
+
+if (appleMobile) {
+  document.documentElement.classList.add('apple-mobile')
+  const refresh = () => {
+    updateViewport()
+    requestAnimationFrame(updateViewport)
+    // WebKit sometimes reports the previous viewport until after the transition.
+    setTimeout(updateViewport, 300)
+  }
+  window.addEventListener('pageshow',refresh)
+  window.addEventListener('pagehide',pause)
+  window.addEventListener('orientationchange',refresh)
+  window.addEventListener('focus',refresh)
+  document.addEventListener('visibilitychange',() => {
+    if (!document.hidden) refresh()
+  })
+  viewport?.addEventListener('resize',updateViewport)
+  viewport?.addEventListener('scroll',updateViewport)
+  for (const gesture of ['gesturestart','gesturechange']) {
+    document.addEventListener(gesture,event => event.preventDefault(),{passive:false})
+  }
+  refresh()
+  requestLandscape()
+}
+
 window.addEventListener('blur',pause)
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) pause()
 })
 window.addEventListener('resize', () => {
+  if (appleMobile) return updateViewport()
   if (state === 'feedback' && get('elsa').classList.contains('magic')) {
     fit(magic)
     updateIceOrigin()
@@ -416,6 +477,7 @@ window.addEventListener('resize', () => {
   }
 })
 window.addEventListener('keydown',event => {
+  if (!turn.hidden) return
   if (event.key === 'Tab' && !get('menu').hidden) return
   if (event.target.tagName === 'BUTTON' && ['Enter',' '].includes(event.key)) return
   event.preventDefault()
@@ -425,6 +487,7 @@ window.addEventListener('keydown',event => {
 })
 const inputEvent = window.PointerEvent ? 'pointerdown' : 'touchstart'
 document.querySelector('main').addEventListener(inputEvent,event => {
+  if (!turn.hidden) return
   if (soundContext?.state === 'suspended') soundContext.resume().catch(() => {})
   if (event.isPrimary === false || (event.pointerType === 'mouse' && event.button !== 0)) return
   if (event.target.closest('button,#menu,#complete')) return

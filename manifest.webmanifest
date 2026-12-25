@@ -1,0 +1,11 @@
+{
+  "name": "Lia’s Extended Adventure",
+  "short_name": "Adventure",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0d2549",
+  "theme_color": "#0d2549"
+}
