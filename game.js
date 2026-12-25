@@ -313,11 +313,6 @@ function tick(now) {
     if (remaining <= 0) {
       if (state === 'active') finish(false)
       else if (lives === 0) gameOver()
-      else if (level === 2 && score === 10) {
-        clearIce()
-        get('elsa').classList.remove('magic')
-        promptStory()
-      }
       else if (score === 10) completeLevel()
       else appear()
     } else if (state === 'active') {
@@ -345,7 +340,7 @@ function play() {
       nextFriend = 0
       lives = 3
     }
-    duration = level === 1 ? 4000 : 3650
+    duration = 4000
     get('level').textContent = 'Level ' + level
     get('complete').hidden = true
     stopEffect('over')
@@ -371,6 +366,7 @@ function play() {
 }
 function completeLevel() {
   state = 'complete'
+  get('cue').hidden = true
   get('music').pause()
   lives++
   showLives()
@@ -495,8 +491,8 @@ document.querySelector('main').addEventListener(inputEvent,event => {
   act()
 }, {passive:false})
 function act() {
-  if (state !== 'active' && state !== 'story') return
+  if (state !== 'active' && state !== 'story' && state !== 'storyMove') return
   tick(performance.now())
   if (state === 'active') finish(true)
-  else if (state === 'story') storyAction()
+  else if (state === 'story' || state === 'storyMove') storyAction()
 }
