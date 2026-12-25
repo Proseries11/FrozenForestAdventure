@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lia’s Magic Forest Rescue</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main><audio id='music' loop preload='auto' src='assets/music.mp3'></audio>
+<audio id='ice' preload='auto' src='assets/ice.wav'></audio><audio id='point' preload='auto' src='assets/point.wav'></audio><audio id="oops" preload="auto" src="assets/oops.wav"></audio>
+<audio id="over" preload="auto" src="assets/over.wav"></audio>
+<audio id="wind" preload="auto" src="assets/wind.wav"></audio>
+<header><div id="level">Level 1</div>
+  <output aria-label="Score"><span>❄</span><b id="score">0</b></output>
+  <div id="lifeCounter">
+    <div id="lives" aria-hidden="true"></div>
+    <span id="lifeLabel">3 Lives</span>
+  </div><button id="pause" aria-label="Pause" hidden>❚❚</button>
+</header>
+<div id="elsa">
+  <img id="standing" src="assets/standing.webp" alt="Elsa">
+  <img id="cast" src="assets/cast.webp" alt="">
+</div>
+<div id="target" hidden>
+  <img id="friend" alt="">
+  <canvas id="fire" hidden></canvas></div><canvas id="magic"></canvas>
+<canvas id="story" hidden></canvas>
+<div id="points" hidden></div>
+<div id="cue" hidden><span id="hint"></span><div id="time"></div></div>
+<div id="complete" hidden>
+  <h2 id="celebrate">Level Complete!</h2>
+  <div id="portrait"><img id="group" src="assets/group.jpg" alt="Sven, Kristoff, Elsa, Anna and Olaf"></div>
+  <div id="bonus">+1 Life</div>
+  <button id="next">Next Level ▶</button>
+</div>
+<div id="menu" class="home">
+  <section aria-labelledby="heading">
+    <h1 id="heading">Lia’s Magic Forest Rescue</h1>
+    <div id="rules">
+      <p>Purple fire? <strong id="action">Press any key!</strong></p>
+      <p>A friend? <strong>Wait!</strong></p>
+    </div>
+    <div id="results">
+      <div id="current" hidden>Score <b id="total">0</b></div>
+      <div>Best score <b id="best">0</b></div>
+    </div>
+    <button id="play">Play</button>
+  </section>
+</div>
+</main>
+<script src="game.js"></script>
+<script src="story.js"></script>
+</body>
+</html>
