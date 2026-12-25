@@ -329,7 +329,7 @@ function frame() {
   requestAnimationFrame(frame)
 }
 function play() {
-  if (!turn.hidden) return
+  if (!turn.hidden || !get('studio').hidden || !get('wardrobe').hidden) return
   requestLandscape()
   if (state === 'ready' || state === 'over' || state === 'complete') {
     if (state === 'complete' && level < 5) {
@@ -473,7 +473,7 @@ window.addEventListener('resize', () => {
   }
 })
 window.addEventListener('keydown',event => {
-  if (!turn.hidden) return
+  if (!turn.hidden || !get('studio').hidden || !get('wardrobe').hidden) return
   if (event.key === 'Tab' && !get('menu').hidden) return
   if (event.target.tagName === 'BUTTON' && ['Enter',' '].includes(event.key)) return
   event.preventDefault()

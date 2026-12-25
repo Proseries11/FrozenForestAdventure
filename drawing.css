@@ -1,0 +1,163 @@
+#menu.home section { aspect-ratio:1.05; width:min(46cqw,95cqh,620px) }
+#menu.home h1 { top:14% }
+#menu.home #rules { top:36% }
+#menu.home #results { top:51% }
+#menu.home #play, #draw, #dress {
+  position:absolute;
+  top:62%;
+  left:50%;
+  transform:translateX(-50%);
+  padding:1.5cqw 4cqw;
+  font:bold 5.6cqw/1.15 Georgia,serif;
+  min-height:44px;
+  white-space:nowrap;
+}
+#draw, #dress {
+  top:76%;
+  left:31%;
+  width:35%;
+  font-size:3.85cqw;
+  background:#174774;
+  color:#fff4cf;
+  border:1px solid #e8c778;
+  border-radius:5px;
+  box-shadow:0 3px 0 #071627;
+}
+#dress { left:69% }
+#menu:not(.home) :is(#draw,#dress) { display:none }
+#draw:active, #dress:active { transform:translate(-50%,2px) }
+@container (max-aspect-ratio:1/1) {
+  #menu.home section { width:min(94cqw,60cqh,500px) }
+}
+@container (max-height:450px) {
+  #menu.home #play { top:60% }
+  #draw, #dress { top:76%; font-size:4.1cqw }
+}
+#studio, #wardrobe {
+  position:absolute;
+  inset:0;
+  z-index:6;
+  display:grid;
+  grid-template-columns:1fr;
+  grid-template-rows:auto minmax(0,1fr) auto auto;
+  gap:clamp(5px,1.3cqmin,14px);
+  background:linear-gradient(145deg,#142e54,#0b1937);
+  padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  color:white;
+  font:bold clamp(15px,2.6cqmin,23px) 'Trebuchet MS',sans-serif;
+}
+#drawingTop, #dressTop, #pages, #tools, #palette, #dolls {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:clamp(5px,1cqmin,12px);
+}
+#drawingTop, #dressTop { justify-content:space-between }
+:is(#studio,#wardrobe) button {
+  min-height:44px;
+  min-width:44px;
+  padding:.4em .75em;
+  border:2px solid #9bc7ee;
+  border-radius:12px;
+  box-shadow:0 3px 0 #0a1930;
+  color:#133457;
+  background:#eef8ff;
+  font:inherit;
+}
+:is(#studio,#wardrobe) button[aria-pressed="true"] {
+  background:#ffdb86;
+  border-color:#fff2bf;
+  color:#30234f;
+}
+:is(#studio,#wardrobe) button:disabled { opacity:.55; cursor:default }
+#pages button { padding:.25em .55em }
+#pages img { width:1.6em; height:1.8em; object-fit:contain }
+#paper {
+  min-height:0;
+  display:grid;
+  place-items:center;
+  container-type:size;
+}
+#art {
+  display:block;
+  width:min(100cqw,150cqh);
+  aspect-ratio:3/2;
+  background:white center/cover;
+  border-radius:12px;
+  outline:3px solid #bdd9f3;
+  touch-action:none;
+  cursor:crosshair;
+}
+#palette button {
+  width:clamp(32px,7cqmin,62px);
+  min-width:0;
+  min-height:0;
+  aspect-ratio:1;
+  border-radius:50%;
+  border:3px solid white;
+  padding:0;
+}
+#palette button[aria-pressed="true"] {
+  box-shadow:0 0 0 4px #f4bd54;
+  border-color:white;
+}
+#size { width:2.8em; padding:0 }
+@container (max-width:740px) {
+  #pages img { display:none }
+  #drawingTop button, #tools button { padding:.25em .5em; font-size:14px }
+  #palette { flex-wrap:wrap }
+  #palette button { width:clamp(26px,6cqw,42px) }
+}
+@container (max-height:520px) {
+  #studio { grid-template-columns:1fr 130px; grid-template-rows:auto 1fr auto; gap:6px }
+  #drawingTop, #palette { grid-column:1/-1 }
+  #tools { flex-wrap:wrap; align-content:center; gap:6px }
+  #tools button { min-height:38px; font-size:14px; width:60px; padding:4px }
+  #palette button { width:34px }
+  #pages img { display:none }
+  #drawingTop button { min-height:38px; padding:.25em .5em }
+}
+@container (max-aspect-ratio:1/1) {
+  #drawingTop, #tools { flex-wrap:wrap }
+  #pages { order:1; width:100%; flex-wrap:wrap }
+  #palette { flex-wrap:wrap }
+  #studio { grid-template-columns:1fr; grid-template-rows:auto minmax(0,1fr) auto auto }
+}
+#wardrobe {
+  grid-template-rows:auto minmax(0,1fr);
+  grid-template-columns:minmax(0,1fr) minmax(250px,34cqw);
+}
+#dressTop { grid-column:1/-1 }
+#dressingRoom {
+  display:grid;
+  place-items:center;
+  min-height:0;
+  container-type:size;
+  background:linear-gradient(#17226633,#05388844),url("assets/forest.jpg") center/cover;
+  border-radius:14px;
+  outline:2px solid #bddefc;
+  overflow:hidden;
+}
+#mirror { display:block; height:min(100cqh,140cqw); aspect-ratio:5/7 }
+#closet { display:flex; flex-direction:column; gap:1em; justify-content:center; min-height:0 }
+#categories, #choices { display:grid; gap:.5em; grid-template-columns:1fr 1fr }
+#categories button:last-child { grid-column:1/-1 }
+#choices button { display:flex; flex-direction:column; gap:.25em; font-size:.95em; min-height:3em }
+#choices span { font-size:1.8em; line-height:1; color:var(--sample,#255793) }
+#choices .swatch { width:1.3em; height:1.3em; border-radius:50%; background:var(--sample); border:2px solid white; box-shadow:0 0 0 1px #9ab0c9 }
+@container (max-height:520px) {
+  #wardrobe { grid-template-columns:1fr minmax(225px,40cqw); font-size:14px }
+  #closet { gap:8px }
+  #categories, #choices { gap:5px }
+  #categories button, #choices button { min-height:36px; padding:4px }
+  #choices button { flex-direction:row }
+  #choices span { font-size:1.35em }
+}
+@container (max-aspect-ratio:1/1) {
+  #wardrobe { grid-template-columns:1fr; grid-template-rows:auto minmax(0,1fr) auto }
+  #categories { grid-template-columns:repeat(3,1fr) }
+  #categories button:last-child { grid-column:auto }
+  #choices { grid-template-columns:repeat(3,1fr) }
+  #closet { gap:.5em }
+  #choices button { padding:.35em }
+}

@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#0d2549">
 <title>Lia’s Magic Forest Rescue</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="drawing.css">
 </head>
 <body>
 <main><audio id='music' loop preload='auto' src='assets/music.mp3'></audio>
@@ -51,11 +52,55 @@
       <div>Best score <b id="best">0</b></div>
     </div>
     <button id="play">Play</button>
+    <button id="draw">Draw &amp; Color</button>
+    <button id="dress">Dress Up</button>
   </section>
+</div>
+<div id="studio" hidden>
+  <div id="drawingTop">
+    <button id="home">‹ Home</button>
+    <div id="pages" aria-label="Choose a picture"></div>
+    <button id="scene">Background</button>
+  </div>
+  <div id="paper">
+    <canvas id="art" width="1200" height="800" aria-label="Drawing page"></canvas>
+  </div>
+  <div id="tools">
+    <button id="fill" aria-pressed="true">Fill</button>
+    <button id="brush" aria-pressed="false">Brush</button>
+    <button id="erase" aria-pressed="false">Erase</button>
+    <button id="guide" aria-pressed="false">Trace</button>
+    <button id="size" aria-label="Brush size">●</button>
+    <button id="undo" disabled>↶ Undo</button>
+  </div>
+  <div id="palette" aria-label="Paint colors"></div>
+</div>
+<div id="wardrobe" hidden>
+  <div id="dressTop">
+    <button id="dressHome">‹ Home</button>
+    <div id="dolls">
+      <button id="elsaDoll" aria-pressed="true">Elsa</button>
+      <button id="annaDoll" aria-pressed="false">Anna</button>
+    </div>
+    <button id="resetLook">Reset</button>
+  </div>
+  <div id="dressingRoom">
+    <canvas id="mirror" width="1000" height="1400" aria-label="Dress-up preview"></canvas>
+  </div>
+  <div id="closet">
+    <div id="categories">
+      <button id="outfits" aria-pressed="true">Dresses</button>
+      <button id="makeup" aria-pressed="false">Makeup</button>
+      <button id="extras" aria-pressed="false">Accessories</button>
+    </div>
+    <div id="choices"></div>
+  </div>
 </div>
 </main>
 <div id="turn" role="status" hidden><span aria-hidden="true"></span>Turn your screen sideways</div>
-<script src="game.js?v=3"></script>
+<script src="game.js?v=4"></script>
 <script src="story.js?v=2"></script>
+<script src="drawing.js?v=1"></script>
+<script src="dress.js?v=1"></script>
 </body>
 </html>
