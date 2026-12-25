@@ -13,7 +13,9 @@ let state = 'ready'
 let score = 0
 let remaining = duration
 let lastTick = 0
-let isFire = true
+let isThreat = true
+let isHans = false
+let threatCount = 0
 let nextFriend = 0
 let streak = 0
 
@@ -119,6 +121,7 @@ function startIce() {
   const target = get('target').getBoundingClientRect()
   const size = Math.min(fire.offsetWidth,fire.offsetHeight)
   destination = [target.left+target.width/2, target.bottom-size*.4]
+  if (isHans) destination[1] = target.top + target.height*.48
 }
 
 function drawIce(elapsed) {
@@ -168,17 +171,21 @@ function appear() {
   get('elsa').classList.remove('magic')
   get('points').hidden = true
   get('target').hidden = false
-  get('fire').hidden = !isFire
-  get('friend').hidden = isFire
-  if (!isFire) {
+  isHans = level === 1 && isThreat && ++threatCount % 2 === 0
+  get('hans').classList.remove('frozen')
+  get('hans').hidden = !isHans
+  get('fire').hidden = !isThreat || isHans
+  get('friend').hidden = isThreat
+  if (!isThreat) {
     const [name,src] = friends[nextFriend]
     get('friend').alt = name
     get('friend').src = src
     nextFriend = (nextFriend+1)%friends.length
   }
   get('cue').hidden = false
-  get('cue').className = isFire ? 'fire' : 'friend'
-  get('hint').textContent = isFire ? tapPrompt : '✋ Wait!'
+  get('cue').className = isThreat ? 'fire' : 'friend'
+  const hint = isHans ? 'Freeze Hans! ' + tapPrompt : tapPrompt
+  get('hint').textContent = isThreat ? hint : '✋ Wait!'
   get('time').style.transform = 'scaleX(1)'
 }
 
@@ -266,8 +273,8 @@ function showMenu(title, action) {
 }
 
 function finish(pressed) {
-  const won = pressed === isFire
-  if (pressed && isFire) effect("ice", 0.54)
+  const won = pressed === isThreat
+  if (pressed && isThreat) effect("ice", 0.54)
   if (won && score < 9) effect("point", 0.67)
   score += won ? 1 : -1
   if (won) saveBest()
@@ -280,7 +287,8 @@ function finish(pressed) {
     get('elsa').classList.add('magic')
     startIce()
   }
-  get('target').hidden = true
+  if (isHans && won) get('hans').classList.add('frozen')
+  else get('target').hidden = true
   if (!won) {
     lives--
     showLives()
@@ -289,7 +297,7 @@ function finish(pressed) {
   state = 'feedback'
   remaining = 1200
   if (streak === 1 || Math.random() < .65) {
-    isFire = !isFire
+    isThreat = !isThreat
     streak = 0
   } else {
     streak++
@@ -318,7 +326,7 @@ function tick(now) {
 }
 function frame() {
   tick(performance.now())
-  if (state === 'active' && isFire) drawFire(lastTick)
+  if (state === 'active' && isThreat && !isHans) drawFire(lastTick)
   if (state === 'feedback' && get('elsa').classList.contains('magic')) drawIce(1200-remaining)
   if (!story.hidden && state !== 'paused') drawStory()
   requestAnimationFrame(frame)
@@ -340,7 +348,8 @@ function play() {
     score = 0
     get('score').textContent = score
     showLives()
-    isFire = true
+    isThreat = true
+    threatCount = 0
     streak = 0
     beginScene()
   }
@@ -374,6 +383,7 @@ function gameOver() {
   clearIce()
   get('elsa').classList.remove('magic')
   get('points').hidden = true
+  get('target').hidden = true
   get('music').pause()
   get('music').currentTime = 0
   effect('over', 0.95)
