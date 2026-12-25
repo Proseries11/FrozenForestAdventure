@@ -325,7 +325,7 @@ function frame() {
   tick(performance.now())
   if (state === 'active' && isThreat && !isHans) drawFire(lastTick)
   if (state === 'feedback' && get('elsa').classList.contains('magic')) drawIce(1200-remaining)
-  if (!story.hidden && state !== 'paused') drawStory()
+  if (state === 'story' || state === 'storyMove') drawStory()
   requestAnimationFrame(frame)
 }
 function play() {
