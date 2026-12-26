@@ -222,3 +222,7 @@ for (const id of Object.keys(categories)) {
     showChoices()
   }
 }
+
+// The original game's menu can open either creative activity directly.
+const activity = location.hash.slice(1)
+if (activity === 'draw' || activity === 'dress') get(activity).click()

@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0d2549">
 <title>Lia’s Magic Forest Rescue</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="drawing.css">
+<link rel="stylesheet" href="drawing.css?v=2">
 </head>
 <body>
 <main><audio id='music' loop preload='auto' src='assets/music.mp3'></audio>
@@ -60,8 +60,9 @@
   <div id="drawingTop">
     <button id="home">‹ Home</button>
     <div id="pages" aria-label="Choose a picture"></div>
-    <button id="scene">Background</button>
+    <button id="scene" aria-expanded="false">Backgrounds</button>
   </div>
+  <div id="scenes" hidden aria-label="Choose a background"></div>
   <div id="paper">
     <canvas id="art" width="1200" height="800" aria-label="Drawing page"></canvas>
   </div>
@@ -100,7 +101,8 @@
 <div id="turn" role="status" hidden><span aria-hidden="true"></span>Turn your screen sideways</div>
 <script src="game.js?v=4"></script>
 <script src="story.js?v=2"></script>
-<script src="drawing.js?v=1"></script>
+<script src="stencils.js"></script>
+<script src="drawing.js?v=2"></script>
 <script src="dress.js?v=1"></script>
 </body>
 </html>

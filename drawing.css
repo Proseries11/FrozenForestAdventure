@@ -13,17 +13,25 @@
   white-space:nowrap;
 }
 #draw, #dress {
-  top:76%;
-  left:31%;
-  width:35%;
-  font-size:3.85cqw;
+  top:74%;
+  left:29%;
+  width:39%;
+  padding:1.4cqw .7cqw;
+  font-size:3.65cqw;
   background:#174774;
   color:#fff4cf;
   border:1px solid #e8c778;
   border-radius:5px;
   box-shadow:0 3px 0 #071627;
 }
-#dress { left:69% }
+#dress { left:71% }
+#draw::before, #dress::before {
+  content:'';
+  width:9cqw;
+  aspect-ratio:1;
+  background:url('assets/menu-art.png') left center/200% 100% no-repeat;
+}
+#dress::before { background-position:right center }
 #menu:not(.home) :is(#draw,#dress) { display:none }
 #draw:active, #dress:active { transform:translate(-50%,2px) }
 @container (max-aspect-ratio:1/1) {
@@ -31,7 +39,7 @@
 }
 @container (max-height:450px) {
   #menu.home #play { top:60% }
-  #draw, #dress { top:76%; font-size:4.1cqw }
+  #draw, #dress { top:76%; font-size:3.7cqw }
 }
 #studio, #wardrobe {
   position:absolute;
@@ -40,11 +48,11 @@
   display:grid;
   grid-template-columns:1fr;
   grid-template-rows:auto minmax(0,1fr) auto auto;
-  gap:clamp(5px,1.3cqmin,14px);
+  gap:clamp(6px,1.1cqmin,12px);
   background:linear-gradient(145deg,#142e54,#0b1937);
   padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
   color:white;
-  font:bold clamp(15px,2.6cqmin,23px) 'Trebuchet MS',sans-serif;
+  font:bold clamp(15px,min(2.5cqmin,2.1cqw),22px) 'Trebuchet MS',sans-serif;
 }
 #drawingTop, #dressTop, #pages, #tools, #palette, #dolls {
   display:flex;
@@ -53,6 +61,23 @@
   gap:clamp(5px,1cqmin,12px);
 }
 #drawingTop, #dressTop { justify-content:space-between }
+#scenes {
+  position:absolute;
+  top:calc(max(10px,env(safe-area-inset-top)) + 3.2em);
+  right:max(12px,env(safe-area-inset-right));
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  padding:12px;
+  width:min(92cqw,540px);
+  background:#112c50;
+  border:2px solid #dfc18d;
+  box-shadow:0 8px 25px #06132baa;
+  border-radius:16px;
+  z-index:2;
+}
+#scenes button { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:1fr auto; padding:5px; font-size:.86em; gap:4px }
+#scenes span { width:100%; height:clamp(46px,11cqh,95px); background:white center/cover; border-radius:6px }
 :is(#studio,#wardrobe) button {
   min-height:44px;
   min-width:44px;
@@ -74,13 +99,14 @@
 #pages img { width:1.6em; height:1.8em; object-fit:contain }
 #paper {
   min-height:0;
+  min-width:0;
   display:grid;
   place-items:center;
   container-type:size;
 }
 #art {
   display:block;
-  width:min(100cqw,150cqh);
+  width:min(100cqw - 8px,150cqh - 12px);
   aspect-ratio:3/2;
   background:white center/cover;
   border-radius:12px;
@@ -89,7 +115,7 @@
   cursor:crosshair;
 }
 #palette button {
-  width:clamp(32px,7cqmin,62px);
+  width:clamp(30px,min(6.8cqmin,6.8cqw),58px);
   min-width:0;
   min-height:0;
   aspect-ratio:1;
@@ -102,18 +128,19 @@
   border-color:white;
 }
 #size { width:2.8em; padding:0 }
-@container (max-width:740px) {
+@container (max-width:900px) {
   #pages img { display:none }
-  #drawingTop button, #tools button { padding:.25em .5em; font-size:14px }
+  #drawingTop button, #tools button { padding:.25em .5em; font-size:clamp(14px,1.9cqw,17px) }
   #palette { flex-wrap:wrap }
-  #palette button { width:clamp(26px,6cqw,42px) }
+  #palette button { width:clamp(26px,6.6cqw,50px) }
 }
 @container (max-height:520px) {
-  #studio { grid-template-columns:1fr 130px; grid-template-rows:auto 1fr auto; gap:6px }
+  #studio { grid-template-columns:minmax(0,1fr) 140px; grid-template-rows:auto minmax(0,1fr) auto; gap:6px }
   #drawingTop, #palette { grid-column:1/-1 }
   #tools { flex-wrap:wrap; align-content:center; gap:6px }
-  #tools button { min-height:38px; font-size:14px; width:60px; padding:4px }
-  #palette button { width:34px }
+  #tools button { min-height:40px; font-size:14px; width:66px; padding:4px }
+  #scenes span { height:clamp(32px,10cqh,55px) }
+  #palette button { width:min(36px,6.5cqw) }
   #pages img { display:none }
   #drawingTop button { min-height:38px; padding:.25em .5em }
 }
